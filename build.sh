@@ -103,7 +103,9 @@ publishNPM () {
 # (ENABLING-1454). Runs after publishNPM, on the same dist/.
 # nexus-rename.js is a Jenkins managed file copied next to package.json by the
 # Jenkinsfile; it rewrites the name and keeps the original in package.json.npmjs.
-# ode-ts-client is a devDependency: consumers never install it, no alias needed.
+# ode-ts-client is a devDependency (webpack external at runtime): no alias here.
+# Its types are still imported by the published .d.ts: a TypeScript consumer of
+# @edifice.io/ngjs-front needs "ode-ts-client": "npm:@edifice.io/ts-client@...".
 publishNexusNpm () {
   LOCAL_BRANCH=`echo $GIT_BRANCH | sed -e "s|origin/||g"`
   docker-compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "node nexus-rename.js" || return 1

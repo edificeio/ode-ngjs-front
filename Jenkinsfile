@@ -13,7 +13,7 @@ pipeline {
       steps {
         checkout scm
         // .npmrc is untracked: drop any copy left by an interrupted Nexus publish
-        sh 'rm -f .npmrc nexus-rename.js'
+        sh 'rm -f .npmrc nexus-rename.js package.json.npmjs'
         sh './build.sh clean init'
       }
     }
@@ -53,7 +53,7 @@ pipeline {
         always {
           // The Nexus .npmrc reads ${NPM_TOKEN}: left in the workspace, it breaks the next
           // build's yarn install (yarn 1 fails on an undefined variable)
-          sh 'rm -f .npmrc nexus-rename.js'
+          sh 'rm -f .npmrc nexus-rename.js package.json.npmjs'
         }
       }
     }
