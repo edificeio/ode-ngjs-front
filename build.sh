@@ -71,7 +71,7 @@ localDep () {
     mkdir ode-ts-client.tar && mkdir ode-ts-client.tar/dist \
       && cp -R $PWD/../ode-ts-client/dist $PWD/../ode-ts-client/package.json ode-ts-client.tar
     tar cfzh ode-ts-client.tar.gz ode-ts-client.tar
-    docker-compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "npm install --no-save ode-ts-client.tar.gz"
+    docker-compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "npm install --no-save --@edifice.io:registry=https://maven.opendigitaleducation.com/repository/npm-edifice/ ode-ts-client.tar.gz"
     rm -rf ode-ts-client.tar ode-ts-client.tar.gz
   fi
 }
@@ -103,7 +103,8 @@ publishNPM () {
 # (ENABLING-1454). Runs after publishNPM, on the same dist/.
 # nexus-rename.js is a Jenkins managed file copied next to package.json by the
 # Jenkinsfile; it rewrites the name and keeps the original in package.json.npmjs.
-# ode-ts-client is a devDependency (webpack external at runtime): no alias here.
+# ode-ts-client is a devDependency (webpack external at runtime), already an
+# alias of @edifice.io/ts-client in package.json.template: nexus-rename.js leaves it.
 # Its types are still imported by the published .d.ts: a TypeScript consumer of
 # @edifice.io/ngjs-front needs "ode-ts-client": "npm:@edifice.io/ts-client@...".
 publishNexusNpm () {
